@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tendencias Digitales del Sistema Moda en Colombia 2026 — Karen Cardona</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Cormorant Garamond','Georgia',serif;background:#070A16;color:#F0EDE8;display:flex;flex-direction:column;height:100vh;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#070A16;}
+::-webkit-scrollbar-thumb{border-radius:2px;background:#333;}
+
+/* HEADER */
+#header{background:linear-gradient(90deg,#0A0D20,#10142E);border-bottom:1px solid rgba(255,255,255,0.07);padding:13px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+#header-title-tag{font-family:'Outfit',sans-serif;font-size:9.5px;font-weight:800;letter-spacing:3px;text-transform:uppercase;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:3px;}
+#header-title{font-size:1.1rem;font-weight:600;font-style:italic;color:#F0EDE8;}
+#header-badge{border-radius:10px;padding:6px 14px;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;transition:background 0.4s,border-color 0.4s,color 0.4s;}
+
+/* LAYOUT */
+#layout{display:flex;flex:1;overflow:hidden;}
+
+/* SIDEBAR */
+#sidebar{width:90px;background:#050810;border-right:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;align-items:center;padding:10px 6px;gap:3px;flex-shrink:0;overflow-y:auto;}
+.nb{background:none;border:1.5px solid transparent;cursor:pointer;padding:10px 8px;border-radius:10px;transition:all 0.22s;font-family:'Outfit',sans-serif;font-size:10px;font-weight:600;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;width:78px;color:#4A4268;}
+.nb:hover{color:#fff;background:rgba(255,255,255,0.07);}
+.nb .emoji{font-size:1.4rem;}
+.nb.active{color:#fff;}
+
+/* CONTENT */
+#content{flex:1;overflow-y:auto;padding:28px 30px 44px;}
+.fade{transition:opacity 0.28s,transform 0.28s;}
+.fi{opacity:1;transform:translateY(0);}
+.fo{opacity:0;transform:translateY(10px);}
+
+/* FOOTER */
+#footer{background:#050810;border-top:1px solid rgba(255,255,255,0.06);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:12px;}
+#footer-counter{font-family:'Outfit',sans-serif;font-size:11px;color:#2A2840;}
+#footer-author{font-family:'Outfit',sans-serif;font-size:12px;color:#6A6090;text-align:center;}
+#footer-author span{font-weight:800;font-style:italic;font-size:14px;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;transition:background 0.4s;}
+#footer-btns{display:flex;gap:8px;}
+.pbtn{border:none;border-radius:8px;padding:7px 16px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.pbtn:hover:not(:disabled){filter:brightness(1.15);transform:scale(1.04);}
+.pbtn:disabled{cursor:not-allowed;}
+
+/* BLOCKS */
+.ch-tag{font-family:'Outfit',sans-serif;font-size:9.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.ch-title{font-size:1.6rem;font-weight:700;font-style:italic;line-height:1.25;color:#fff;max-width:640px;}
+.ch-bar{width:50px;height:4px;border-radius:3px;margin-top:14px;margin-bottom:26px;}
+
+.hero-block{border-radius:18px;padding:24px 28px;margin-bottom:22px;}
+.hero-block p{font-size:1.2rem;font-style:italic;font-weight:300;color:#fff;line-height:1.8;}
+
+.subtitle-block{font-family:'Outfit',sans-serif;font-size:14.5px;font-style:italic;margin-bottom:16px;line-height:1.6;font-weight:600;}
+
+.para-block{font-family:'Outfit',sans-serif;font-size:13.5px;color:#B0A8C8;line-height:1.85;margin-bottom:22px;}
+
+.grid-auto{display:grid;gap:12px;margin-bottom:22px;}
+.g2{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));}
+.g3{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));}
+.g4{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}
+.g5{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));}
+.g6{grid-template-columns:1fr 1fr;}
+
+.card{border-radius:14px;padding:18px;cursor:default;transition:transform 0.2s,box-shadow 0.2s;}
+.card:hover{transform:translateY(-4px);}
+.card-icon{font-size:1.8rem;margin-bottom:10px;}
+.card-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;margin-bottom:5px;}
+.card-desc{font-family:'Outfit',sans-serif;font-size:11.5px;color:#8880A8;line-height:1.5;}
+
+.stat-card{border-radius:16px;padding:20px 16px;text-align:center;transition:transform 0.2s;border-width:2px;border-style:solid;}
+.stat-card:hover{transform:scale(1.04);}
+.stat-val{font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:800;line-height:1;}
+.stat-lbl{font-family:'Outfit',sans-serif;font-size:11.5px;color:#8880A8;margin-top:8px;line-height:1.45;}
+
+.profile-box{border-radius:16px;padding:22px;margin-bottom:22px;border-width:1.5px;border-style:solid;}
+.section-tag{font-family:'Outfit',sans-serif;font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;}
+.point{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-family:'Outfit',sans-serif;font-size:13px;color:#C0B8D8;line-height:1.6;}
+.point:last-child{border-bottom:none;}
+.dot{font-size:13px;flex-shrink:0;}
+
+.platform-card{border-radius:14px;padding:20px;transition:transform 0.2s,box-shadow 0.2s;}
+.platform-card:hover{transform:translateY(-3px);}
+.ptag{font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;display:inline-block;margin-bottom:12px;}
+.pname{font-family:'Outfit',sans-serif;font-weight:800;font-size:17px;color:#fff;margin-bottom:7px;}
+.pdesc{font-family:'Outfit',sans-serif;font-size:12px;color:#8880A8;line-height:1.5;}
+
+.checklist-box{border-radius:16px;padding:20px;margin-bottom:22px;border-width:1.5px;border-style:solid;}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;}
+.cl-item{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.cl-text{font-family:'Outfit',sans-serif;font-size:12.5px;color:#C0B8D8;line-height:1.5;}
+
+.alert-box{border-radius:14px;padding:16px;font-family:'Outfit',sans-serif;font-size:13px;color:#FFB380;line-height:1.7;margin-bottom:22px;}
+
+.ethics-box{background:linear-gradient(135deg,rgba(56,239,125,0.12),rgba(0,198,255,0.08));border:1.5px solid rgba(56,239,125,0.4);border-radius:14px;padding:20px;margin-bottom:22px;}
+.ethics-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;color:#38EF7D;margin-bottom:9px;}
+.ethics-text{font-family:'Outfit',sans-serif;font-size:13px;color:#A0E8C8;line-height:1.75;}
+
+.brand-card{border-radius:13px;padding:15px 17px;transition:transform 0.2s,box-shadow 0.2s;}
+.brand-card:hover{transform:translateY(-3px);}
+.brand-name{font-family:'Outfit',sans-serif;font-weight:800;font-size:16px;margin-bottom:7px;}
+.brand-desc{font-family:'Outfit',sans-serif;font-size:12px;color:#8880A8;line-height:1.5;}
+
+.roadmap-item{border-radius:13px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;transition:transform 0.2s;}
+.roadmap-item:hover{transform:translateY(-2px);}
+.rnum{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.3rem;min-width:34px;}
+.rtitle{font-family:'Outfit',sans-serif;font-weight:700;font-size:13.5px;color:#fff;margin-bottom:4px;}
+.rdesc{font-family:'Outfit',sans-serif;font-size:12px;color:#8880A8;line-height:1.5;}
+
+.phygital-card{border-radius:14px;padding:18px;}
+.phygital-budget{font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;margin-bottom:14px;}
+.phygital-item{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.phygital-item:last-child{border-bottom:none;}
+.phygital-text{font-family:'Outfit',sans-serif;font-size:12px;color:#A8A0C0;line-height:1.5;}
+
+.metaverse-box{background:linear-gradient(135deg,rgba(71,118,230,0.18),rgba(142,84,233,0.18));border:1.5px solid rgba(142,84,233,0.5);border-radius:16px;padding:22px;margin-bottom:22px;}
+.meta-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;color:#A78BFA;margin-bottom:14px;}
+
+.action-card{border-radius:14px;padding:15px 16px;display:flex;gap:12px;align-items:flex-start;transition:transform 0.2s,box-shadow 0.2s;}
+.action-card:hover{transform:translateY(-3px);}
+.action-num{font-family:'Outfit',sans-serif;font-weight:800;font-size:11px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.action-icon{font-size:1.3rem;flex-shrink:0;}
+.action-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;margin-bottom:4px;}
+.action-desc{font-family:'Outfit',sans-serif;font-size:11.5px;color:#8880A8;line-height:1.5;}
+
+.closing-box{border-radius:18px;padding:26px 30px;margin-bottom:22px;}
+.closing-box p{font-size:1.15rem;font-style:italic;font-weight:300;color:#fff;line-height:1.85;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header">
+  <div>
+    <div id="header-title-tag">Cangrejo Digital × 2026</div>
+    <div id="header-title">Tendencias Digitales del Sistema Moda en Colombia</div>
+  </div>
+  <div id="header-badge">Guía Interactiva 2026</div>
+</div>
+
+<!-- LAYOUT -->
+<div id="layout">
+  <!-- SIDEBAR -->
+  <div id="sidebar"></div>
+  <!-- MAIN CONTENT -->
+  <div id="content">
+    <div id="chapter-wrap" class="fade fi"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer">
+  <div id="footer-counter">1 / 8</div>
+  <div id="footer-author">Guía interactiva elaborada por <span id="author-name">Karen Cardona</span></div>
+  <div id="footer-btns">
+    <button class="pbtn" id="btn-prev">← Prev</button>
+    <button class="pbtn" id="btn-next">Next →</button>
+  </div>
+</div>
+
+<script>
+const PALETTE = [
+  {bg:"linear-gradient(135deg,#FF6B1A,#FF3CAC)",accent:"#FF6B1A",glow:"rgba(255,107,26,0.18)"},
+  {bg:"linear-gradient(135deg,#7B2FFF,#E040FB)",accent:"#C060FF",glow:"rgba(192,96,255,0.18)"},
+  {bg:"linear-gradient(135deg,#00C6FF,#0072FF)",accent:"#00C6FF",glow:"rgba(0,198,255,0.18)"},
+  {bg:"linear-gradient(135deg,#F7971E,#FFD200)",accent:"#FFD200",glow:"rgba(255,210,0,0.18)"},
+  {bg:"linear-gradient(135deg,#11998E,#38EF7D)",accent:"#38EF7D",glow:"rgba(56,239,125,0.18)"},
+  {bg:"linear-gradient(135deg,#FC5C7D,#6A3093)",accent:"#FC5C7D",glow:"rgba(252,92,125,0.18)"},
+  {bg:"linear-gradient(135deg,#4776E6,#8E54E9)",accent:"#8E54E9",glow:"rgba(142,84,233,0.18)"},
+  {bg:"linear-gradient(135deg,#FF416C,#FF4B2B)",accent:"#FF416C",glow:"rgba(255,65,108,0.18)"},
+];
+const CC = ["#FF6B1A","#C060FF","#00C6FF","#FFD200","#38EF7D","#FC5C7D","#8E54E9","#FF416C"];
+
+const CHAPTERS = [
+  {emoji:"🌐",label:"Intro",title:"La Transformación Digital del Sistema Moda en Colombia",
+    content:[
+      {t:"hero",text:"El futuro de la moda colombiana se está tejiendo hoy, y las herramientas digitales son los hilos conductores de esta nueva narrativa."},
+      {t:"para",text:"El sistema moda colombiano se encuentra en una encrucijada dinámica, impulsado por la innovación local y la rápida adopción de tecnologías digitales. La transformación digital ya no es una opción, sino un imperativo para la supervivencia y el crecimiento."},
+      {t:"cards",items:[
+        {icon:"🛍️",title:"E-commerce",desc:"Canal digital como pilar fundamental de ventas"},
+        {icon:"📱",title:"Redes Sociales",desc:"Comunidad, contenido viral y conexiones auténticas"},
+        {icon:"🤖",title:"Inteligencia Artificial",desc:"Creatividad y eficiencia estratégica"},
+        {icon:"🌿",title:"Sostenibilidad",desc:"Transparencia y propósito en la moda"},
+        {icon:"✨",title:"Phygital",desc:"Experiencias físico-digitales memorables"},
+        {icon:"🌍",title:"Metaverso",desc:"Nuevas fronteras para la moda colombiana"},
+      ]},
+    ]},
+  {emoji:"👤",label:"Consumidor",title:"El Consumidor de Moda Colombiano en 2026",
+    content:[
+      {t:"sub",text:"Un Retrato Digital y Consciente"},
+      {t:"para",text:"Hacia 2026, el consumidor colombiano se perfila como un individuo cada vez más digital, consciente de su impacto y con nuevas prioridades que redefinen su relación con las marcas."},
+      {t:"stats",items:[
+        {v:"36%",l:"compra ropa online cada 2 meses",c:"#FF6B1A"},
+        {v:"87%",l:"de ventas online viene del móvil",c:"#C060FF"},
+        {v:"46%",l:"compra moda de segunda mano",c:"#00C6FF"},
+        {v:"54%",l:"motivada por la sostenibilidad",c:"#38EF7D"},
+      ]},
+      {t:"profile",title:'El Consumidor "Híbrido Esencialista"',points:[
+        "Se mueve con fluidez entre canales físicos y digitales",
+        "Prioriza valor, durabilidad y alineación con sus valores",
+        "Busca transparencia y responsabilidad de las marcas",
+        "Ávido de autenticidad y bienestar integral",
+        "Escéptico ante publicidad tradicional (especialmente Gen Z)",
+      ]},
+      {t:"triocards",items:[
+        {icon:"🧘",title:"Auto-preservación",desc:"Bienestar, comodidad y autenticidad como valores centrales",c:"#FF6B1A"},
+        {icon:"⚡",title:"Hiper-recursividad",desc:"Ingeniosidad, versatilidad y soluciones creativas",c:"#C060FF"},
+        {icon:"🌈",title:"Multi-curiosidad",desc:"Exploración cultural, artesanía y experimentación de estilos",c:"#00C6FF"},
+      ]},
+    ]},
+  {emoji:"🛒",label:"E-commerce",title:"E-commerce y Plataformas Web",
+    content:[
+      {t:"sub",text:"Tu Principal Escaparate al Mundo Digital"},
+      {t:"para",text:"Las ventas digitales alcanzaron $27,3 billones COP en Q1 2025, con crecimiento proyectado del 19%. La moda es una de las categorías líderes con alta frecuencia de compra y enorme dinamismo."},
+      {t:"platforms",items:[
+        {name:"Tiendanube",tag:"Ideal PYMES",c:"#00C6FF",desc:"Diseñada para LatAm, en español, sin comisiones por venta"},
+        {name:"Shopify",tag:"Visión Global",c:"#38EF7D",desc:"Gran ecosistema de apps, visión internacional"},
+        {name:"WooCommerce",tag:"Máx. Control",c:"#C060FF",desc:"Open source, flexibilidad total, requiere técnica"},
+        {name:"Marketplaces",tag:"Alcance Rápido",c:"#FFD200",desc:"Dafiti, Mercado Libre: tráfico existente inmediato"},
+      ]},
+      {t:"checklist",title:"Principios UX/UI Clave para Convertir",points:[
+        "Usuario siempre en el centro — diseño uniforme e intuitivo",
+        "Diseño responsive con enfoque mobile-first obligatorio",
+        "Proceso de pago sencillo con múltiples opciones seguras",
+        "Contenido visual de alta calidad: fotos y videos profesionales",
+        "Blog integrado para tendencias, guías de estilo y SEO",
+        "Jerarquía visual clara que guíe al usuario hacia la compra",
+      ]},
+    ]},
+  {emoji:"📲",label:"Redes",title:"Redes Sociales: Comunidad y Conexiones Auténticas",
+    content:[
+      {t:"sub",text:"La autenticidad es la moneda de cambio más valiosa en 2026"},
+      {t:"para",text:"Instagram y TikTok seguirán dominando. El rol de las marcas evoluciona: de 'vendedores' a 'creadores de comunidad' y 'facilitadores de expresión' para el consumidor digital."},
+      {t:"colorcards",items:[
+        {icon:"🎬",title:"Contenido UGC",desc:"Desafíos de hashtag para que tus clientes creen y compartan",c:"#FF6B1A"},
+        {icon:"🎤",title:"Micro-influencers",desc:"Conexión genuina; prioriza engagement sobre seguidores",c:"#C060FF"},
+        {icon:"📡",title:"Livestreaming Commerce",desc:"En vivo con compra directa: entretenimiento + comercio",c:"#00C6FF"},
+        {icon:"🎭",title:"Formatos Nativos TikTok",desc:"In-Feed Ads, Branded Hashtag Challenges, TopView Ads",c:"#FFD200"},
+        {icon:"🤝",title:"Interacción Constante",desc:"Responde, pregunta, agradece. El diálogo fideliza",c:"#38EF7D"},
+        {icon:"🎨",title:"Estética Consistente",desc:"Buena iluminación, sonido claro e identidad visual cohesiva",c:"#FC5C7D"},
+      ]},
+      {t:"alert",text:"⚠️ El 43% de los consumidores desconfía de anuncios generados por IA. La autenticidad humana es irremplazable."},
+    ]},
+  {emoji:"🤖",label:"IA",title:"Inteligencia Artificial: Aliada para la Creatividad",
+    content:[
+      {t:"sub",text:"ROI promedio 3X — tiempo de recuperación solo 13 meses en Colombia"},
+      {t:"para",text:"Artextil aumentó su productividad un 1.100% usando IA para tejidos digitales. Colombia tiene uno de los ROI en IA más altos de América Latina. ChatGPT y Midjourney democratizan el acceso para las PYMES."},
+      {t:"colorcards",items:[
+        {icon:"🎨",title:"Diseño de Colecciones",desc:"Midjourney genera estampados y siluetas en tiempo récord. 3D reduce prototipos un 30%",c:"#38EF7D"},
+        {icon:"📧",title:"Marketing Personalizado",desc:"Emails segmentados automáticos con recomendaciones por historial de compras",c:"#00C6FF"},
+        {icon:"💬",title:"Chatbots 24/7",desc:"Atención inteligente, asistencia en tallas y escalamiento eficiente a humanos",c:"#FFD200"},
+        {icon:"📦",title:"Optimización de Inventario",desc:"Predicción de demanda para minimizar agotados y exceso de stock",c:"#FC5C7D"},
+        {icon:"✍️",title:"Creación de Contenido",desc:"ChatGPT y Gemini para descripciones SEO, guiones e imágenes hiperrealistas",c:"#C060FF"},
+        {icon:"📊",title:"Segmentación Avanzada",desc:"Identificación de nichos con precisión y mensajes ultra-personalizados",c:"#FF6B1A"},
+      ]},
+      {t:"ethics",title:"Consideración Ética Clave",text:"La IA no reemplaza el talento humano, lo potencia. Úsala para amplificar la humanidad de tu marca, no para disminuirla."},
+    ]},
+  {emoji:"🌿",label:"Sostenibilidad",title:"Sostenibilidad Digitalizada: Transparencia y Propósito",
+    content:[
+      {t:"sub",text:"No bastará con ser sostenible — hay que comunicarlo con transparencia digital"},
+      {t:"para",text:"Blockchain permite trazabilidad inmutable desde la fibra hasta la prenda final. El diseño 3D con Audaces360 reduce el desperdicio textil hasta en un 30%. Comunicar es tan importante como hacer."},
+      {t:"brands",items:[
+        {name:"Lish",c:"#38EF7D",desc:"Algodón orgánico, slow fashion, colecciones pequeñas y educación consciente"},
+        {name:"Terra Swim",c:"#00C6FF",desc:"Nylon reciclado de redes de pesca, hecho a mano por artesanas colombianas"},
+        {name:"GoTrendier",c:"#C060FF",desc:"Plataforma de moda circular: alquiler e intercambio de prendas"},
+        {name:"Religar",c:"#FFD200",desc:"Transforma lonas y jeans en desuso en bolsos únicos con impacto social"},
+        {name:"Della Terra",c:"#FC5C7D",desc:"Calzado vegano con cuero vegetal, algodón reciclado y caucho natural"},
+        {name:"Punto Blanco",c:"#87CEEB",desc:"Cápsulas con algodón orgánico, tinturas a base de agua, corte optimizado"},
+      ]},
+      {t:"roadmap",steps:[
+        {num:"01",title:"Diagnóstico",desc:"Evalúa el impacto ambiental con herramientas de análisis de ciclo de vida",c:"#FF6B1A"},
+        {num:"02",title:"Objetivos",desc:"Metas medibles: % materiales sostenibles, reducción de agua, certificaciones",c:"#C060FF"},
+        {num:"03",title:"Implementación",desc:"Eco-diseño, proveedores responsables, empaques sostenibles, producción local",c:"#00C6FF"},
+        {num:"04",title:"Tecnología",desc:"Diseño 3D, trazabilidad blockchain, software de gestión de producción",c:"#FFD200"},
+        {num:"05",title:"Comunicación",desc:"Sección 'Nuestra Sostenibilidad' en web, storytelling en redes e informes",c:"#38EF7D"},
+        {num:"06",title:"Educación",desc:"Blog, videos, infografías y Q&A para involucrar al consumidor en el viaje",c:"#FC5C7D"},
+      ]},
+    ]},
+  {emoji:"✨",label:"Phygital",title:"Experiencias Phygital y el Metaverso",
+    content:[
+      {t:"sub",text:"Más allá de la omnicanalidad — fusión total de lo físico y lo digital"},
+      {t:"para",text:"Phygital rompe las barreras entre online y offline para ofrecer una vivencia unificada. Para 2026, la diferenciación no vendrá solo del producto, sino de la experiencia de marca total."},
+      {t:"phygital",items:[
+        {budget:"💰 Bajo Presupuesto",c:"#38EF7D",ideas:["Filtro AR en Instagram/TikTok para probarse accesorios","Códigos QR en etiquetas con contenido online exclusivo","Evento en tienda con transmisión en vivo en redes"]},
+        {budget:"💰💰 Presupuesto Medio",c:"#FFD200",ideas:["Espejo inteligente con recomendaciones de tallas","Livestream con encuestas interactivas y compra online","Pop-up store con elementos digitales interactivos"]},
+        {budget:"💰💰💰 Alto Presupuesto",c:"#FC5C7D",ideas:["App móvil con probador virtual AR para todo el catálogo","Stand interactivo en ferias con gamificación y VR","Tienda virtual en Metaverso con avatares y NFTs exclusivos"]},
+      ]},
+      {t:"metaverse",points:[
+        "Ropa y accesorios digitales exclusivos para avatares (certificados como NFTs)",
+        "Desfiles de moda completamente virtuales con avatares como modelos",
+        "Offcorss fue la primera marca colombiana con tienda en el metaverso",
+        "Lanzamientos de productos inmersivos e interactivos",
+        "Colaboraciones con diseñadores y artistas virtuales",
+      ]},
+    ]},
+  {emoji:"🚀",label:"Estrategias",title:"Preparando tu Marca para 2026: Estrategias Clave",
+    content:[
+      {t:"sub",text:"El éxito depende de sintonizar con las macrotendencias culturales más profundas"},
+      {t:"para",text:"La clave no reside en dominar una única tendencia de manera aislada, sino en integrar múltiples herramientas y enfoques de manera coherente y centrada en el cliente."},
+      {t:"actionplan",items:[
+        {num:"1",icon:"🧠",title:"Mentalidad Digital Integral",desc:"Teje lo digital en el ADN de cada faceta del negocio",c:"#FF6B1A"},
+        {num:"2",icon:"❤️",title:"Cliente en el Centro",desc:"Escucha activa, análisis ético de datos y personalización",c:"#FC5C7D"},
+        {num:"3",icon:"🌐",title:"E-commerce de Clase Mundial",desc:"Tu tienda online es tu carta de presentación más importante",c:"#00C6FF"},
+        {num:"4",icon:"📱",title:"Domina tus Redes",desc:"Identifica dónde está tu audiencia y crea contenido de valor",c:"#FFD200"},
+        {num:"5",icon:"🤖",title:"IA Estratégica",desc:"Empieza con chatbots, inventario o personalización de marketing",c:"#38EF7D"},
+        {num:"6",icon:"🌿",title:"Sostenibilidad Auténtica",desc:"Intégrala en tu modelo de negocio y comunícala con honestidad",c:"#11998E"},
+        {num:"7",icon:"✨",title:"Experiencias Phygital",desc:"Fusiona online y offline creativamente desde bajo presupuesto",c:"#8E54E9"},
+        {num:"8",icon:"⚡",title:"Agilidad y Adaptabilidad",desc:"Curiosidad constante, aprendizaje continuo, ajusta el rumbo",c:"#FF416C"},
+      ]},
+      {t:"closing",text:"La marca que logre tejer la personalización de la IA, la transparencia sostenible, la emoción de las redes y la conveniencia del e-commerce, con propósito auténtico, liderará el camino en 2026."},
+    ]},
+];
+
+let active = 0;
+let animating = false;
+
+function hex2rgba(hex, alpha) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function buildBlock(block, pal) {
+  const t = block.t;
+  if(t==="hero"){
+    return `<div class="hero-block" style="background:linear-gradient(135deg,${pal.glow},rgba(255,255,255,0.02));border:1.5px solid ${pal.accent}55;margin-bottom:22px">
+      <p>"${block.text}"</p></div>`;
+  }
+  if(t==="sub"){
+    return `<p class="subtitle-block" style="color:${pal.accent};margin-bottom:16px">${block.text}</p>`;
+  }
+  if(t==="para"){
+    return `<p class="para-block">${block.text}</p>`;
+  }
+  if(t==="cards"){
+    let cards = block.items.map((item,i)=>`
+      <div class="card" style="background:${CC[i]}15;border:1.5px solid ${CC[i]}44"
+        onmouseenter="this.style.boxShadow='0 8px 24px ${CC[i]}33';this.style.transform='translateY(-4px)'"
+        onmouseleave="this.style.boxShadow='none';this.style.transform='translateY(0)'">
+        <div class="card-icon">${item.icon}</div>
+        <div class="card-title" style="color:${CC[i]}">${item.title}</div>
+        <div class="card-desc">${item.desc}</div>
+      </div>`).join('');
+    return `<div class="grid-auto g2" style="margin-bottom:22px">${cards}</div>`;
+  }
+  if(t==="stats"){
+    let cards = block.items.map(s=>`
+      <div class="stat-card" style="background:${s.c}15;border-color:${s.c}55"
+        onmouseenter="this.style.transform='scale(1.04)'" onmouseleave="this.style.transform='scale(1)'">
+        <div class="stat-val" style="color:${s.c}">${s.v}</div>
+        <div class="stat-lbl">${s.l}</div>
+      </div>`).join('');
+    return `<div class="grid-auto g4" style="margin-bottom:22px">${cards}</div>`;
+  }
+  if(t==="profile"){
+    let pts = block.points.map(p=>`<div class="point"><span class="dot" style="color:${pal.accent}">◆</span>${p}</div>`).join('');
+    return `<div class="profile-box" style="background:${pal.glow};border-color:${pal.accent}44;margin-bottom:22px">
+      <div class="section-tag" style="color:${pal.accent}">${block.title}</div>${pts}</div>`;
+  }
+  if(t==="triocards"){
+    let cards = block.items.map(item=>`
+      <div class="card" style="background:${item.c}15;border:1.5px solid ${item.c}44"
+        onmouseenter="this.style.transform='translateY(-3px)'" onmouseleave="this.style.transform='translateY(0)'">
+        <div class="card-icon">${item.icon}</div>
+        <div class="card-title" style="color:${item.c}">${item.title}</div>
+        <div class="card-desc">${item.desc}</div>
+      </div>`).join('');
+    return `<div class="grid-auto g3" style="margin-bottom:22px">${cards}</div>`;
+  }
+  if(t==="platforms"){
+    let cards = block.items.map(p=>`
+      <div class="platform-card" style="background:${p.c}15;border:1.5px solid ${p.c}44"
+        onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 20px ${p.c}33'"
+        onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+        <span class="ptag" style="background:${p.c}30;color:${p.c}">${p.tag}</span>
+        <div class="pname">${p.name}</div>
+        <div class="pdesc">${p.desc}</div>
+      </div>`).join('');
+    return `<div class="grid-auto g3" style="margin-bottom:22px">${cards}</div>`;
+  }
+  if(t==="checklist"){
+    let pts = block.points.map(pt=>`
+      <div class="cl-item">
+        <span style="color:${pal.accent};flex-shrink:0">◆</span>
+        <span class="cl-text">${pt}</span>
+      </div>`).join('');
+    return `<div class="checklist-box" style="background:${pal.glow};border-color:${pal.accent}44;margin-bottom:22px">
+      <div class="section-tag" style="color:${pal.accent}">${block.title}</div>
+      <div class="cl-grid">${pts}</div></div>`;
+  }
+  if(t==="colorcards"){
+    let cards = block.items.map(s=>`
+      <div class="card" style="background:${s.c}15;border:1.5px solid ${s.c}44"
+        onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 20px ${s.c}33'"
+        onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+        <div class="card-icon">${s.icon}</div>
+        <div class="card-title" style="color:${s.c}">${s.title}</div>
+        <div class="card-desc">${s.desc}</div>
+      </div>`).join('');
+    return `<div class="grid-auto g5" style="margin-bottom:22px">${cards}</div>`;
+  }
+  if(t==="alert"){
+    return `<div class="alert-box" style="background:linear-gradient(135deg,rgba(255,107,26,0.15),rgba(255,60,172,0.15));border:1.5px solid rgba(255,107,26,0.5)">${block.text}</div>`;
+  }
+  if(t==="ethics"){
+    return `<div class="ethics-box"><div class="ethics-title">⚖️ ${block.title}</div><div class="ethics-text">${block.text}</div></div>`;
+  }
+  if(t==="brands"){
+    let cards = block.items.map(b=>`
+      <div class="brand-card" style="background:${b.c}18;border:1.5px solid ${b.c}50"
+        onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 20px ${b.c}33'"
+        onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+        <div class="brand-name" style="color:${b.c}">${b.name}</div>
+        <div class="brand-desc">${b.desc}</div>
+      </div>`).join('');
+    return `<div class="grid-auto g3" style="margin-bottom:22px">${cards}</div>`;
+  }
+  if(t==="roadmap"){
+    let items = block.steps.map(s=>`
+      <div class="roadmap-item" style="background:${s.c}15;border:1.5px solid ${s.c}44"
+        onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform='translateY(0)'">
+        <span class="rnum" style="color:${s.c}">${s.num}</span>
+        <div><div class="rtitle">${s.title}</div><div class="rdesc">${s.desc}</div></div>
+      </div>`).join('');
+    return `<div class="grid-auto g6" style="margin-bottom:22px">${items}</div>`;
+  }
+  if(t==="phygital"){
+    let cards = block.items.map(b=>{
+      let ideas = b.ideas.map(idea=>`
+        <div class="phygital-item">
+          <span style="color:${b.c};font-size:12px;flex-shrink:0">◆</span>
+          <span class="phygital-text">${idea}</span>
+        </div>`).join('');
+      return `<div class="phygital-card" style="background:${b.c}15;border:1.5px solid ${b.c}44">
+        <div class="phygital-budget" style="color:${b.c}">${b.budget}</div>${ideas}</div>`;
+    }).join('');
+    return `<div class="grid-auto g3" style="margin-bottom:22px">${cards}</div>`;
+  }
+  if(t==="metaverse"){
+    let pts = block.points.map(p=>`
+      <div class="point" style="border-bottom-color:rgba(255,255,255,0.06)">
+        <span class="dot" style="color:#A78BFA">◆</span>
+        <span style="font-family:'Outfit',sans-serif;font-size:13px;color:#C0B8E0;line-height:1.6">${p}</span>
+      </div>`).join('');
+    return `<div class="metaverse-box"><div class="meta-title">🌐 El Metaverso en la Moda Colombiana</div>${pts}</div>`;
+  }
+  if(t==="actionplan"){
+    let cards = block.items.map(a=>`
+      <div class="action-card" style="background:${a.c}15;border:1.5px solid ${a.c}44"
+        onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 20px ${a.c}33'"
+        onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+        <span class="action-num" style="background:${a.c}30;color:${a.c}">${a.num}</span>
+        <span class="action-icon">${a.icon}</span>
+        <div>
+          <div class="action-title" style="color:${a.c}">${a.title}</div>
+          <div class="action-desc">${a.desc}</div>
+        </div>
+      </div>`).join('');
+    return `<div class="grid-auto g6" style="margin-bottom:22px">${cards}</div>`;
+  }
+  if(t==="closing"){
+    const rpal = PALETTE[7];
+    return `<div class="closing-box" style="background:linear-gradient(135deg,${rpal.glow},rgba(255,75,43,0.08));border:1.5px solid rgba(255,65,108,0.5)">
+      <p>"${block.text}"</p></div>`;
+  }
+  return '';
+}
+
+function renderChapter(idx) {
+  const ch = CHAPTERS[idx];
+  const pal = PALETTE[idx];
+  let html = `
+    <div style="margin-bottom:26px">
+      <div class="ch-tag" style="background:${pal.bg}">${idx===0?'Introducción':'Capítulo '+idx}</div>
+      <h1 class="ch-title">${ch.title}</h1>
+      <div class="ch-bar" style="background:${pal.bg}"></div>
+    </div>`;
+  ch.content.forEach(block => { html += buildBlock(block, pal); });
+  return html;
+}
+
+function buildSidebar() {
+  const sb = document.getElementById('sidebar');
+  sb.innerHTML = CHAPTERS.map((ch,i)=>`
+    <button class="nb ${i===0?'active':''}" id="nb-${i}" onclick="goTo(${i})"
+      style="${i===0?`background:${PALETTE[i].accent}25;border-color:${PALETTE[i].accent}55;color:${PALETTE[i].accent}`:''}" >
+      <span class="emoji">${ch.emoji}</span>
+      <span>${ch.label}</span>
+    </button>`).join('');
+}
+
+function updateAccent(idx) {
+  const pal = PALETTE[idx];
+  // header tag
+  document.getElementById('header-title-tag').style.background = pal.bg;
+  // badge
+  const badge = document.getElementById('header-badge');
+  badge.style.background = pal.glow;
+  badge.style.border = `1.5px solid ${pal.accent}66`;
+  badge.style.color = pal.accent;
+  // author
+  document.getElementById('author-name').style.background = pal.bg;
+  // counter
+  document.getElementById('footer-counter').textContent = `${idx+1} / ${CHAPTERS.length}`;
+  // nav btns
+  CHAPTERS.forEach((_,i)=>{
+    const btn = document.getElementById('nb-'+i);
+    if(i===idx){
+      btn.classList.add('active');
+      btn.style.background = `${PALETTE[i].accent}25`;
+      btn.style.borderColor = `${PALETTE[i].accent}55`;
+      btn.style.color = PALETTE[i].accent;
+      btn.querySelector('span:last-child').style.color = PALETTE[i].accent;
+    } else {
+      btn.classList.remove('active');
+      btn.style.background = 'none';
+      btn.style.borderColor = 'transparent';
+      btn.style.color = '#4A4268';
+      btn.querySelector('span:last-child').style.color = '';
+    }
+  });
+  // prev/next
+  const prev = document.getElementById('btn-prev');
+  const next = document.getElementById('btn-next');
+  if(idx===0){
+    prev.disabled=true; prev.style.background='#12152A'; prev.style.border='1.5px solid #2A2840'; prev.style.color='#2A2840';
+  } else {
+    prev.disabled=false; prev.style.background='transparent'; prev.style.border=`1.5px solid ${pal.accent}66`; prev.style.color=pal.accent;
+  }
+  if(idx===CHAPTERS.length-1){
+    next.disabled=true; next.style.background='#12152A'; next.style.border='none'; next.style.color='#2A2840'; next.style.boxShadow='none';
+  } else {
+    next.disabled=false; next.style.background=pal.bg; next.style.border='none'; next.style.color='#fff'; next.style.boxShadow=`0 0 18px ${pal.accent}55`;
+  }
+}
+
+function goTo(idx) {
+  if(idx===active||animating) return;
+  animating=true;
+  const wrap = document.getElementById('chapter-wrap');
+  wrap.classList.remove('fi'); wrap.classList.add('fo');
+  setTimeout(()=>{
+    active=idx;
+    wrap.innerHTML = renderChapter(idx);
+    updateAccent(idx);
+    document.getElementById('content').scrollTop=0;
+    wrap.classList.remove('fo'); wrap.classList.add('fi');
+    animating=false;
+  },280);
+}
+
+// INIT
+buildSidebar();
+document.getElementById('chapter-wrap').innerHTML = renderChapter(0);
+updateAccent(0);
+document.getElementById('btn-prev').addEventListener('click',()=>goTo(Math.max(0,active-1)));
+document.getElementById('btn-next').addEventListener('click',()=>goTo(Math.min(CHAPTERS.length-1,active+1)));
+</script>
+</body>
+</html>
